@@ -4,7 +4,7 @@ function carregarCabecalho() {
 
     if (cabecalho) {
         cabecalho.innerHTML =
-            `<a class="logo" href="index.html"><img id="Logo" src="assets/LogoTechStore.png" width="200" height="auto"></a>
+            `<a class="logo" href="index.html"><img id="Logo" src="assets/LogoTechStore.png" width="200" height=" auto" alt="Logo da TechStore"></a>
 
         <nav>
             <a href="produtos.html"><span class="mdi mdi-package-variant-closed"></span>PRODUTOS</a>
@@ -31,10 +31,23 @@ carregarRodape();
 
 const ano = new Date().getFullYear();
 document.getElementById("ano").textContent = ano;
-
 carregarRodape();
 
-// Script da pagína Login
+// Script Carrinho
+let itensCarrinho = Number(localStorage.getItem("itensCarrinho"));
+
+function addProdutosCarrinho() {
+    itensCarrinho++;
+    localStorage.setItem("itensCarrinho", itensCarrinho);
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+    document.getElementById("itensCarrinho").textContent = itensCarrinho + " Produtos";
+}
+atualizarCarrinho();
+
+// Script login
 function voltarLogin() {
     document.getElementById("login").style.display = "block";
     document.getElementById("recuperacao").style.display = "none";
@@ -73,17 +86,31 @@ if (emailRec) {
     });
 }
 
-// Script da página Carrinho
+// Script produtos
 
-let itensCarrinho = Number(localStorage.getItem("itensCarrinho"));
+const produtos = [];
 
-function addProdutosCarrinho() {
-    itensCarrinho++;
-    localStorage.setItem("itensCarrinho", itensCarrinho);
-    atualizarCarrinho();
+document.querySelectorAll(".produto").forEach(function(p) {
+    produtos.push({
+        id: Number(p.id.replace("produto", "")),
+        nome: p.querySelector(".nomeProduto").textContent,
+        preco: p.querySelector(".precoProduto").textContent,
+        imagem: p.querySelector(".imgProduto").src
+    });
+});
+
+
+function carregarProduto() {
+    const parametros = new URLSearchParams(window.location.search);
+    const id = Number(parametros.get("id"));
+
+    const produto = produtos.find(p => p.id === id);
+
+    if (produto && document.getElementById("nomeProduto")) {
+        document.getElementById("nomeProduto").textContent = produto.nome;
+        document.getElementById("precoProduto").textContent = "R$ " + produto.preco;
+        document.getElementById("imagemProduto").src = produto.imagem;
+    }
 }
 
-function atualizarCarrinho() {
-    document.getElementById("itensCarrinho").textContent = itensCarrinho + " Produtos";
-}
-atualizarCarrinho();
+carregarProduto();
