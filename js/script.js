@@ -87,30 +87,46 @@ if (emailRec) {
 }
 
 // Script produtos
-
-const produtos = [];
-
-document.querySelectorAll(".produto").forEach(function(p) {
-    produtos.push({
-        id: Number(p.id.replace("produto", "")),
-        nome: p.querySelector(".nomeProduto").textContent,
-        preco: p.querySelector(".precoProduto").textContent,
-        imagem: p.querySelector(".imgProduto").src
-    });
-});
-
+const produtos = [
+    { id: 1, nome: "Monitor 120Hz LG", preco: "R$ 299", imagem: "assets/monitor.jpg", descricao: "Monitor LG com taxa de atualização de 120 Hz." },
+    { id: 2, nome: "Teclado Gamer Logitech", preco: "R$ 199", imagem: "assets/teclado.jpg", descricao: "Teclado gamer Logitech." },
+    { id: 3, nome: "Mouse sem Fio", preco: "R$ 99", imagem: "assets/mouse.jpg", descricao: "Mouse sem fio." },
+    { id: 4, nome: "Placa de Vídeo RTX 5090 Nvidia", preco: "R$ 3.999", imagem: "assets/rtx5090.jpg", descricao: "Placa de vídeo Nvidia RTX 5090." },
+    { id: 5, nome: "Processador Intel Core i9-14900k", preco: "R$ 1.999", imagem: "assets/i9.jpg", descricao: "Processador Intel Core i9-14900k." },
+    { id: 6, nome: "Pente DDR5 memória RAM 16GB", preco: "R$ 99.999", imagem: "assets/MemoriaRam.jpg", descricao: "Módulo de memória RAM DDR5 de 16 GB." }
+];
 
 function carregarProduto() {
+    const nomeProduto = document.getElementById("nomeProduto");
+
+    if (!nomeProduto) return;
+
     const parametros = new URLSearchParams(window.location.search);
     const id = Number(parametros.get("id"));
-
     const produto = produtos.find(p => p.id === id);
 
-    if (produto && document.getElementById("nomeProduto")) {
-        document.getElementById("nomeProduto").textContent = produto.nome;
-        document.getElementById("precoProduto").textContent = "R$ " + produto.preco;
-        document.getElementById("imagemProduto").src = produto.imagem;
+    if (!produto) {
+        nomeProduto.textContent = "Produto não encontrado";
+        document.querySelector(".botaoaddcarrinho").hidden = true;
+    }
+    else {
+        nomeProduto.textContent = produto.nome;
+        document.getElementById("precoProduto").textContent = produto.preco;
+        document.getElementById("descricaoProduto").textContent = produto.descricao;
+
+        const imagemProduto = document.getElementById("imagemProduto");
+        imagemProduto.src = produto.imagem;
+        imagemProduto.alt = produto.nome;
     }
 }
 
 carregarProduto();
+
+function focarProduto(produto) {
+    produto.insertAdjacentHTML("beforeend",
+    `<span class="mdi mdi-heart-outline coracao"></span>`);
+}
+
+function desfocarProduto(produto) {
+    produto.querySelector(".coracao")?.remove();
+}
