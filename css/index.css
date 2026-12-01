@@ -66,10 +66,9 @@ header nav {
     position: relative;
     left: 10px;
     transition: transform 0.3s;
-}
-
-.logo:hover {
-    transform: scale(1.1);
+    &:hover{
+        transform: scale(1.05);
+    }
 }
 
 
@@ -90,6 +89,9 @@ header nav {
     align-items: center;
     justify-content: center;
     gap: 5px;
+    &:hover{
+        transform: scale(1.05);
+    }
 }
 
 .textoCarrinho {
@@ -99,10 +101,6 @@ header nav {
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-}
-
-.carrinho:hover {
-    transform: scale(1.05);
 }
 
 .mdi-account {
@@ -150,10 +148,9 @@ header nav {
     border-radius: 10px;
     transition: transform 0.2s;
     position: relative;
-}
-
-.produto:hover{
-    transform: scale(1.05);
+    &:hover{
+        transform: scale(1.05);
+    }
 }
 
 .mdi-heart-outline{
@@ -210,10 +207,12 @@ header nav {
 .recuperarSenha {
     color: rgb(0, 120, 245);
     text-decoration: underline 2px;
-    text-decoration-color: rgb(120, 180, 245);
     cursor: pointer;
     width: 25%;
     margin: 40px auto;
+    &:hover{
+        text-decoration-color: rgb(120, 180, 245);
+    }
 }
 
 .voltarLogin {

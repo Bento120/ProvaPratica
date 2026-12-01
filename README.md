@@ -21,6 +21,8 @@ Funcionalidades
 - Interface de login e cadastro de usuários.
 - Interface de recuperação de senha.
 - Alternância entre formulários sem recarregar a página.
+- Página com catálogo de produtos
+- Página dedicada a cada produto selecinado
 
 Objetivos do projeto
 

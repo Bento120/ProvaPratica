@@ -1,4 +1,4 @@
-// script cabeçalho
+// script para carregar o cabeçalho
 function carregarCabecalho() {
     const cabecalho = document.getElementById("cabecalho");
 
@@ -12,53 +12,85 @@ function carregarCabecalho() {
             <a href="login.html"><span class="mdi mdi-account"></span>MINHA CONTA</a>
         </nav>
         <a href="carrinho.html" class="carrinho"><span class="mdi mdi-cart"></span>
-        <div class="textoCarrinho"><b>CARRINHO</b><span id="itensCarrinho"></span></div></a>`;
+        <div class="textoCarrinho"><b>CARRINHO</b><span id="QuantItensCarrinho"></span></div></a>`;
     }
 }
-carregarCabecalho();
 
-// script rodapé
+// script  para carregar o rodapé
 function carregarRodape() {
+
     const rodape = document.getElementById("rodape");
 
-    if ("rodape") {
+    if (rodape) {
         rodape.innerHTML =
             `<img src="assets/LogoTechStore.png" width="200" height="auto">
-        <p>TechStore é uma empresa fictícia com intuito de aprendizagem e estudo em desinvovimentos de sites/sistemas. Não pussue nenhum fim lucrativo.<br>© <span id="ano"></span> TechStore — Todos os direitos reservados.</p>`;
+            <p>TechStore é um projeto desenvolvido exclusivamente para fins acadêmicos e educacionais, sem finalidade comercial ou lucrativa.<br>© ${new Date().getFullYear()} TechStore — Todos os direitos reservados.</p>`;
+        
     }
 }
-carregarRodape();
 
-const ano = new Date().getFullYear();
-document.getElementById("ano").textContent = ano;
-carregarRodape();
 
 // Script Carrinho
-let itensCarrinho = Number(localStorage.getItem("itensCarrinho"));
+let itensCarrinho = JSON.parse(localStorage.getItem("itensCarrinho")) || [];
+
+if (!Array.isArray(itensCarrinho)) {
+    itensCarrinho = [];
+}
 
 function addProdutosCarrinho() {
-    itensCarrinho++;
-    localStorage.setItem("itensCarrinho", itensCarrinho);
-    atualizarCarrinho();
+    const parametros = new URLSearchParams(window.location.search);
+    const id = Number(parametros.get("id"));
+    const produto = produtos.find(p => p.id === id);
+
+    if (produto) {
+        itensCarrinho.push(id);
+
+        localStorage.setItem("itensCarrinho", JSON.stringify(itensCarrinho));
+
+        atualizarCarrinho();
+    }
 }
 
 function atualizarCarrinho() {
-    document.getElementById("itensCarrinho").textContent = itensCarrinho + " Produtos";
+    const quantidade = document.getElementById("QuantItensCarrinho");
+
+    if (quantidade) {
+        quantidade.textContent = itensCarrinho.length + " Produtos";
+    }
 }
-atualizarCarrinho();
+
+function mostrarCarrinho() {
+    const lista = document.getElementById("listaCarrinho");
+
+    if (!lista) return;
+
+    lista.innerHTML = "";
+
+    if (itensCarrinho.length === 0) {
+        lista.textContent = "Seu carrinho está vazio.";
+        return;
+    }
+
+    itensCarrinho.forEach(function(id) {
+        const produto = produtos.find(p => p.id === id);
+
+        if (produto) {
+            lista.insertAdjacentHTML("beforeend", `
+                <div class="produtoCarrinho">
+                    <img src="${produto.imagem}" alt="${produto.nome}">
+                    <h2>${produto.nome}</h2>
+                    <p>${produto.preco}</p>
+                </div>
+            `);
+        }
+    });
+}
+
 
 // Script login
 function voltarLogin() {
     document.getElementById("login").style.display = "block";
     document.getElementById("recuperacao").style.display = "none";
-}
-
-function sublinhadoRecuperarSenhaEscuro() {
-    document.getElementById("recuperarSenha").style.textDecorationColor = "rgb(0, 120, 245)";
-}
-
-function sublinhadoRecuperarSenhaClaro() {
-    document.getElementById("recuperarSenha").style.textDecorationColor = "rgb(120, 180, 245)";
 }
 
 function recuperarSenha() {
@@ -120,13 +152,9 @@ function carregarProduto() {
     }
 }
 
+// Carregar funções
+carregarCabecalho();
+carregarRodape();
+atualizarCarrinho();
+mostrarCarrinho();
 carregarProduto();
-
-function focarProduto(produto) {
-    produto.insertAdjacentHTML("beforeend",
-    `<span class="mdi mdi-heart-outline coracao"></span>`);
-}
-
-function desfocarProduto(produto) {
-    produto.querySelector(".coracao")?.remove();
-}
