@@ -71,7 +71,6 @@ header nav {
     }
 }
 
-
 .cabecalho {
     display: flex;
     align-items: center;
@@ -124,7 +123,6 @@ header nav {
 }
 
 /*Style da página produtos*/
-
 .produtos {
     margin: auto auto;
     max-width: 100%;
@@ -239,7 +237,7 @@ header nav {
     gap: 10px;
 }
 
-.botaopadrao {
+.botaoPadrao {
     border: none;
     background-color: rgb(0, 120, 245);
     color: white;
@@ -257,4 +255,40 @@ header nav {
     height: 40px;
     width: 100%;
     box-sizing: border-box;
+}
+
+/*Style da página produto*/
+.botaoAddCarrinho{
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: white;
+    cursor: pointer;
+    color: black;
+}
+
+
+/*Style da página do carrinho*/
+.produtoCarrinho{
+    text-decoration: none;
+    color: inherit;
+    background-color: rgb(34, 34, 34);
+    border: 1px solid rgb(10, 10, 10);
+    max-width: 300px;
+    max-height: 500px;
+    margin: auto auto;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.removerProdutoCarrinho{
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: white;
+    cursor: pointer;
+    color: black;
 }

@@ -79,11 +79,25 @@ function mostrarCarrinho() {
                 <div class="produtoCarrinho">
                     <img src="${produto.imagem}" alt="${produto.nome}">
                     <h2>${produto.nome}</h2>
-                    <p>${produto.preco}</p>
+                    <p class="precoProduto">${produto.preco}</p>
+                    <buton class="removerProdutoCarrinho" onclick="removerProdutoCarrinho(${produto.id})">Remover Item</buton>
                 </div>
             `);
         }
     });
+}
+
+function removerProdutoCarrinho(id){
+    const produto = itensCarrinho.indexOf(id);
+    
+    if (produto === -1) return;
+
+    itensCarrinho.splice(produto,1);
+    localStorage.setItem("itensCarrinho", JSON.stringify(itensCarrinho));
+
+    atualizarCarrinho();
+    mostrarCarrinho();
+    
 }
 
 
@@ -121,11 +135,11 @@ if (emailRec) {
 // Script produtos
 const produtos = [
     { id: 1, nome: "Monitor 120Hz LG", preco: "R$ 299", imagem: "assets/monitor.jpg", descricao: "Monitor LG com taxa de atualização de 120 Hz." },
-    { id: 2, nome: "Teclado Gamer Logitech", preco: "R$ 199", imagem: "assets/teclado.jpg", descricao: "Teclado gamer Logitech." },
+    { id: 2, nome: "Teclado Full-size Logitech", preco: "R$ 199", imagem: "assets/teclado.jpg", descricao: "Teclado de membrana 100% Logitech." },
     { id: 3, nome: "Mouse sem Fio", preco: "R$ 99", imagem: "assets/mouse.jpg", descricao: "Mouse sem fio." },
     { id: 4, nome: "Placa de Vídeo RTX 5090 Nvidia", preco: "R$ 3.999", imagem: "assets/rtx5090.jpg", descricao: "Placa de vídeo Nvidia RTX 5090." },
     { id: 5, nome: "Processador Intel Core i9-14900k", preco: "R$ 1.999", imagem: "assets/i9.jpg", descricao: "Processador Intel Core i9-14900k." },
-    { id: 6, nome: "Pente DDR5 memória RAM 16GB", preco: "R$ 99.999", imagem: "assets/MemoriaRam.jpg", descricao: "Módulo de memória RAM DDR5 de 16 GB." }
+    { id: 6, nome: "Pente RAM DDR5 64 GB", preco: "R$ 99.999", imagem: "assets/MemoriaRam.jpg", descricao: "Módulo de memória RAM DDR5 de 64 GB." }
 ];
 
 function carregarProduto() {
