@@ -137,14 +137,40 @@ const produtos = [
     { id: 1, nome: "Monitor 120Hz LG", preco: "R$ 299", imagem: "assets/monitor.jpg", descricao: "Monitor LG com taxa de atualização de 120 Hz." },
     { id: 2, nome: "Teclado Full-size Logitech", preco: "R$ 199", imagem: "assets/teclado.jpg", descricao: "Teclado de membrana 100% Logitech." },
     { id: 3, nome: "Mouse sem Fio", preco: "R$ 99", imagem: "assets/mouse.jpg", descricao: "Mouse sem fio." },
-    { id: 4, nome: "Placa de Vídeo RTX 5090 Nvidia", preco: "R$ 3.999", imagem: "assets/rtx5090.jpg", descricao: "Placa de vídeo Nvidia RTX 5090." },
+    { id: 4, nome: "Placa de Vídeo RTX 5090 Nvidia", preco: "R$ 4.999", imagem: "assets/rtx5090.jpg", descricao: "Placa de vídeo Nvidia RTX 5090." },
     { id: 5, nome: "Processador Intel Core i9-14900k", preco: "R$ 1.999", imagem: "assets/i9.jpg", descricao: "Processador Intel Core i9-14900k." },
     { id: 6, nome: "Pente RAM DDR5 64 GB", preco: "R$ 99.999", imagem: "assets/MemoriaRam.jpg", descricao: "Módulo de memória RAM DDR5 de 64 GB." }
 ];
 
+function carregarProdutos() {
+    const listaProdutos = document.getElementById("produtos");
+    if (!listaProdutos) return;
+
+    produtos.forEach(function (produto) {
+        const link = document.createElement("a");
+        link.href = `produto.html?id=${produto.id}`;
+        link.className = "produto";
+
+        const imagem = document.createElement("img");
+        imagem.className = "imgProduto"
+        imagem.src = produto.imagem;
+        imagem.alt = produto.nome;
+
+        const nome =  document.createElement("h2");
+        nome.className = "nomeProduto";
+        nome.textContent = produto.nome
+
+        const preco = document.createElement("p");
+        preco.className = "precoProduto";
+        preco.textContent = produto.preco;
+
+        link.append(imagem, nome, preco);
+        listaProdutos.appendChild(link);
+    });
+}
+
 function carregarProduto() {
     const nomeProduto = document.getElementById("nomeProduto");
-
     if (!nomeProduto) return;
 
     const parametros = new URLSearchParams(window.location.search);
@@ -171,4 +197,5 @@ carregarCabecalho();
 carregarRodape();
 atualizarCarrinho();
 mostrarCarrinho();
+carregarProdutos();
 carregarProduto();
